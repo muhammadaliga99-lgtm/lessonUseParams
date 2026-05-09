@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>useParams — React Router | Premium darslik</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <div class="read-progress" id="readProgress" aria-hidden="true"></div>
+  <div class="bg-grid"></div>
+  <div class="bg-glow bg-glow-1"></div>
+  <div class="bg-glow bg-glow-2"></div>
+  <div class="bg-glow bg-glow-3"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="logo">
+        <span class="logo-mark"></span>
+        <span class="logo-text">useParams<span class="logo-accent">.lab</span></span>
+      </a>
+      <nav class="nav" id="mainNav">
+        <a href="#kirish">Kirish</a>
+        <a href="#nima">useParams</a>
+        <a href="#router">Router</a>
+        <a href="#demo">Jonli demo</a>
+        <a href="#kod">Kod</a>
+        <a href="#video">Videolar</a>
+        <a href="#test">Test</a>
+      </nav>
+      <button type="button" class="nav-toggle" id="navToggle" aria-label="Menyu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">React Router v6 · URL parametrlari</p>
+          <h1 class="hero-title">
+            <span class="gradient-text">useParams</span> bilan marshrutdan ma’lumot olish
+          </h1>
+          <p class="hero-lead">
+            Bu sahifada siz URL ichidagi <strong>dinamik segmentlarni</strong> komponent ichida qanday o‘qish
+            mumkinligini bosqichma-bosqich o‘rganasiz. Pastda React kod namunalari, jonli router demo va bilimni
+            mustahkamlash testlari mavjud.
+          </p>
+          <div class="hero-actions">
+            <a href="#demo" class="btn btn-primary">Demoga o‘tish</a>
+            <a href="#test" class="btn btn-ghost">Testni boshlash</a>
+          </div>
+          <dl class="hero-stats">
+            <div>
+              <dt>Modul</dt>
+              <dd>React Router DOM</dd>
+            </div>
+            <div>
+              <dt>Hook</dt>
+              <dd>useParams()</dd>
+            </div>
+            <div>
+              <dt>Maqsad</dt>
+              <dd>URL → obyekt</dd>
+            </div>
+          </dl>
+        </div>
+        <div class="hero-visual">
+          <div class="hero-card glass">
+            <div class="hero-card-header">
+              <span class="pill pill-cyan">/user/:id</span>
+              <span class="pill pill-magenta">/post/:slug</span>
+            </div>
+            <pre class="hero-snippet"><code>const { id } = useParams();
+<span class="snippet-dim">id string sifatida keladi</span></code></pre>
+            <div class="hero-card-footer">
+              <span class="pulse-dot"></span>
+              URL bilan sinxron
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="kirish" class="section reveal-section">
+      <div class="container narrow">
+        <h2 class="section-title">Nima uchun URL parametrlari kerak?</h2>
+        <p class="section-lead">
+          Zamonaviy veb-ilovalarda foydalanuvchi ko‘pincha <em>manzil satriga</em> tayanadi: masalan, <code
+            class="inline-code">/product/8841</code> yoki <code class="inline-code">/blog/react-router</code>. Shu yerda
+          <strong>8841</strong> va <strong>react-router</strong> har bir sahifa ochilganda o‘zgaradi, lekin komponent
+          tuzilishi bir xil qoladi. React Router bunday joylarni <strong>:param</strong> deb belgilaydi va
+          <strong>useParams</strong> hooki ularni obyekt ko‘rinishida qaytaradi.
+        </p>
+        <div class="cards-3">
+          <article class="info-card glass">
+            <h3>Qayta ishlatiladigan sahifa</h3>
+            <p>Bitta <code class="inline-code">UserProfile</code> komponenti minglab foydalanuvchi uchun ishlaydi — farq
+              faqat URL dagi <code class="inline-code">id</code> da.</p>
+          </article>
+          <article class="info-card glass">
+            <h3>SEO va ulashish</h3>
+            <p>To‘g‘ri tuzilgan URL qidiruv va ijtimoiy tarmoqlarda havola sifatida aniqroq ko‘rinadi.</p>
+          </article>
+          <article class="info-card glass">
+            <h3>Ma’lumot manbai</h3>
+            <p>Parametr odatda serverdan yoki klientda ma’lumotni yuklash uchun kalit vazifasini bajaradi.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="nima" class="section section-alt reveal-section">
+      <div class="container">
+        <h2 class="section-title">useParams qanday ishlaydi?</h2>
+        <p class="section-lead narrow-center">
+          <strong>useParams</strong> — bu React Router kutubxonasidan keladigan hook. U joriy URL ni
+          <strong>Route</strong> elementidagi <strong>path</strong> shabloni bilan solishtiradi va shablon ichidagi
+          <code class="inline-code">:name</code> qismlar uchun mos kelgan qatorlarni obyekt sifatida beradi. Qidiruv
+          parametrlari (<code class="inline-code">?q=...</code>) <strong>useParams</strong> ga kirmaydi — ular uchun
+          <strong>useSearchParams</strong> yoki <strong>useLocation</strong> ishlatiladi.
+        </p>
+        <div class="compare-grid">
+          <div class="glass panel">
+            <h3 class="panel-title"><span class="icon-dot cyan"></span> URL qismi</h3>
+            <ul class="check-list">
+              <li><strong>Path parametrlar</strong> — yo‘l ichida, masalan <code class="inline-code">/team/:id</code>
+              </li>
+              <li><strong>useParams natijasi</strong> — har bir <code class="inline-code">:id</code> uchun kalit: <code
+                  class="inline-code">{ id: "7" }</code></li>
+              <li>Barcha qiymatlar <strong>string</strong> — raqam kerak bo‘lsa <code
+                  class="inline-code">Number()</code> yoki <code class="inline-code">parseInt</code></li>
+            </ul>
+          </div>
+          <div class="glass panel">
+            <h3 class="panel-title"><span class="icon-dot magenta"></span> Eng ko‘p xato</h3>
+            <ul class="check-list">
+              <li>Route <code class="inline-code">path</code> da <code class="inline-code">:param</code> yo‘q, lekin
+                komponentda <code class="inline-code">useParams</code> kutilyapti — kalit <code
+                  class="inline-code">undefined</code> bo‘lishi mumkin.</li>
+              <li>Ichki marshrutlar: ba’zida parent va child route parametrlari birga mavjud — ularning barchasi bitta
+                obyektda.</li>
+              <li>Server render (SSR) da router konteksti to‘g‘ri berilishi shart.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="router" class="section reveal-section">
+      <div class="container">
+        <h2 class="section-title">React Router tuzilmasi (qisqa)</h2>
+        <p class="section-lead narrow-center">
+          React Router v6 da ilova odatda <code class="inline-code">BrowserRouter</code> (yoki boshqa router) ichida
+          bo‘ladi. <code class="inline-code">Routes</code> va <code class="inline-code">Route</code> juftliklari qaysi
+          URL da qaysi komponent ochilishini aniqlaydi. <code class="inline-code">path</code> da ikki nuqta bilan
+          boshlangan segment — bu <strong>parametr nomi</strong>.
+        </p>
+        <div class="code-showcase glass">
+          <div class="code-tabs" role="tablist">
+            <button type="button" class="code-tab active" data-tab="t1" role="tab" aria-selected="true">Asosiy
+              tuzilma</button>
+            <button type="button" class="code-tab" data-tab="t2" role="tab" aria-selected="false">Komponent
+              ichida</button>
+          </div>
+          <div class="code-panels">
+            <pre class="code-panel active" id="tab-t1" role="tabpanel"><code class="language-tsx">import { BrowserRouter, Routes, Route } from "react-router-dom";
+import UserPage from "./UserPage";
+
+export default function App() {
+  return (
+    &lt;BrowserRouter&gt;
+      &lt;Routes&gt;
+        &lt;Route path="/user/:userId" element={&lt;UserPage /&gt;} /&gt;
+      &lt;/Routes&gt;
+    &lt;/BrowserRouter&gt;
+  );
+}</code></pre>
+            <pre class="code-panel" id="tab-t2" role="tabpanel"><code class="language-tsx">import { useParams } from "react-router-dom";
+
+export default function UserPage() {
+  const { userId } = useParams();
+  return &lt;main&gt;Foydalanuvchi ID: {userId}&lt;/main&gt;;
+}</code></pre>
+          </div>
+        </div>
+        <p class="note glass">
+          <strong>Eslatma.</strong> Agar siz <code class="inline-code">/user/:userId/posts/:postId</code> kabi ikki
+          parametr ishlatsangiz, <code class="inline-code">useParams()</code> ikkalasini ham qaytaradi: <code
+            class="inline-code">{ userId, postId }</code>. Nomlar aynan <code class="inline-code">path</code> dagi
+          nomlar bilan mos kelishi kerak.
+        </p>
+      </div>
+    </section>
+
+    <section id="demo" class="section section-alt reveal-section">
+      <div class="container">
+        <h2 class="section-title">Jonli demo — URL → params obyekti</h2>
+        <p class="section-lead narrow-center">
+          Pastdagi tugmalar sahifa qayta yuklanmasdan manzilni o‘zgartiradi (hash asosida). Mantiq React Router dagi
+          <strong>useParams</strong> bilan bir xil: shablon va yo‘l solishtiriladi, mos kelgan segmentlar obyektga
+          yoziladi.
+        </p>
+        <div class="demo-layout">
+          <div class="glass demo-panel">
+            <h3 class="demo-panel-title">Marshrutni tanlang</h3>
+            <div class="demo-buttons" id="demoButtons"></div>
+            <p class="demo-hint">Hozirgi manzil: <code class="inline-code" id="currentHash">#/</code></p>
+          </div>
+          <div class="glass demo-panel demo-output">
+            <h3 class="demo-panel-title">useParams() ga o‘xshash natija</h3>
+            <pre class="params-preview" id="paramsPreview">{ }</pre>
+            <p class="demo-caption" id="demoCaption">Marshrut tanlang.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="kod" class="section reveal-section">
+      <div class="container">
+        <h2 class="section-title">Amaliy naqsh: ma’lumot yuklash</h2>
+        <p class="section-lead narrow-center">
+          Odatda parametr <strong>API</strong> so‘rovida ishlatiladi. Quyidagi namunada <code
+            class="inline-code">userId</code> URL dan olinadi va foydalanuvchi kartasi uchun ma’lumot olinadi. Bu yerga
+          o‘zingizning real API manzilingiz va xatoliklarni boshqarish logikangizni qo‘shasiz.
+        </p>
+        <div class="code-showcase glass">
+          <pre class="code-panel single"><code class="language-tsx">import { useEffect, useState } from "react";
+import { useParams } from "react-router-dom";
+
+type User = { id: string; name: string; role: string };
+
+export default function UserCard() {
+  const { userId } = useParams();
+  const [user, setUser] = useState&lt;User | null&gt;(null);
+  const [status, setStatus] = useState&lt;"idle" | "loading" | "ok" | "error"&gt;("idle");
+
+  useEffect(() => {
+    if (!userId) return;
+    const ac = new AbortController();
+    setStatus("loading");
+    fetch(`/api/users/${userId}`, { signal: ac.signal })
+      .then((r) =&gt; (r.ok ? r.json() : Promise.reject()))
+      .then((data) =&gt; {
+        setUser(data);
+        setStatus("ok");
+      })
+      .catch(() =&gt; setStatus("error"));
+    return () =&gt; ac.abort();
+  }, [userId]);
+
+  if (status === "loading") return &lt;p&gt;Yuklanmoqda…&lt;/p&gt;;
+  if (status === "error" || !user) return &lt;p&gt;Ma’lumot topilmadi.&lt;/p&gt;;
+
+  return (
+    &lt;article&gt;
+      &lt;h1&gt;{user.name}&lt;/h1&gt;
+      &lt;p&gt;Rol: {user.role}&lt;/p&gt;
+    &lt;/article&gt;
+  );
+}</code></pre>
+        </div>
+        <div class="timeline glass">
+          <h3 class="timeline-title">O‘rganish ketma-ketligi</h3>
+          <ol class="timeline-list">
+            <li><span>1</span> Avvalo <code class="inline-code">Route path</code> da qaysi parametrlar borligini
+              aniqlang.</li>
+            <li><span>2</span> Shu route ichidagi komponentda <code class="inline-code">useParams()</code> ni chaqiring.
+            </li>
+            <li><span>3</span> Destrukturizatsiya yoki to‘liq obyektni oling va tip xavfsizligi uchun TypeScript da
+              kengaytmalardan foydalaning.</li>
+            <li><span>4</span> Parametr o‘zgaganda (<code class="inline-code">userId</code>) effektlar va qayta
+              renderlar avtomatik yangilanadi.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section id="video" class="section section-alt reveal-section">
+      <div class="container">
+        <h2 class="section-title">Tavsiya etilgan videolar</h2>
+        <p class="section-lead narrow-center">
+          Uchta turli uslubdagi materiallar: umumiy React Router tushunchasi, marshrutlash chuqurroq tahlili va amaliy
+          loyiha uslubidagi yo‘riqnoma. Videolarni to‘liq ko‘rib, keyin yuqoridagi testdan o‘ting.
+        </p>
+        <div class="video-grid">
+          <article class="video-card glass">
+            <div class="video-frame">
+              <iframe width="560" height="315" src="https://www.youtube.com/embed/c02YoWR9gSY?si=gf6ctiassGNF9QFH"
+                title="YouTube video player" frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+            <h3>React Router asoslari</h3>
+            <p>Marshrutlar, <code class="inline-code">Link</code> va sahifalar o‘rtasida harakat.</p>
+          </article>
+          <article class="video-card glass">
+            <div class="video-frame">
+              <iframe width="560" height="315" src="https://www.youtube.com/embed/y5_VvS3Y3VE?si=1dz0LM8Wh1ONgZH6"
+                title="YouTube video player" frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+            <h3>React Router v6 yangiliklari</h3>
+            <p>v6 API va zamonaviy naqshlar bilan tanishish.</p>
+          </article>
+          <article class="video-card glass">
+            <div class="video-frame">
+              <iframe width="560" height="315" src="https://www.youtube.com/embed/CiyAufIXpF4?si=A1CorhOyhgWELDPl"
+                title="YouTube video player" frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+            <h3>SPA marshrutlash amaliyoti</h3>
+            <p>Bir sahifali ilovada URL boshqaruvi va komponentlar ulanishi.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="test" class="section reveal-section">
+      <div class="container">
+        <h2 class="section-title">Bilimni tekshirish</h2>
+        <p class="section-lead narrow-center">
+          Har bir savol bitta to‘g‘ri javobga ega. Yakunda siz foiz va qisqa tahlil olasiz.
+        </p>
+        <div class="quiz glass" id="quiz">
+          <div id="quizQuestions"></div>
+          <div class="quiz-actions">
+            <button type="button" class="btn btn-primary" id="submitQuiz">Natijani ko‘rish</button>
+            <button type="button" class="btn btn-ghost" id="resetQuiz">Qayta boshlash</button>
+          </div>
+          <div class="quiz-result glass hidden" id="quizResult"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>useParams.lab</strong> — React Router bo‘yicha vizual qo‘llanma.</p>
+      <p class="footer-meta">Vanilla HTML/CSS/JS · Mantiq React dagi hook bilan mos keladi</p>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+
+</html>
